@@ -241,22 +241,23 @@ class menuX0 public -- extends stage
     return commando
 
 -- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
-  method givehelp() static returns Rexx
-    return -
-      "\n/** menuX0 --  Display a menu of supported pipe commands." - 
-      "\n" -
-      "\n               +--BUILTINS--+" -
-      "\n>>-----MENUX0--+------------+--+----------------+--><" -
-      "\n                               +--(-OPTS-+---+--+" -
-      "\n                                         +-)-+" -
-      "\n   OPTS:" -
-      "\n       Help  - Show this help." -
-      "\n       Debug - Show debugging information." -
-      "\n       JOin  - Align using JOIN stage [default]." -
-      "\n       SNake - Align using SNAKE stage." -
-      "\n" -
-      "\n*/" -
-      "\n" -
-      "\n"
+ method givehelp() static returns Rexx
+   return -
+     "\n/** menuX0 --  Display a menu of supported pipe commands." -
+     "\n" -
+     "\n               +--BUILTINS--+" -
+     "\n>>-----MENUX0--+------------+--+----------------+--><" -
+     "\n                               +--(-OPTS-+---+--+" -
+     "\n                                         +-)-+" -
+     "\n   OPTS:" -
+     "\n       Help  - Show this help." -
+     "\n       Debug - Show debugging information." -
+     "\n       JOin  - Align using JOIN stage [default]." -
+     "\n       SNake - Align using SNAKE stage." -
+     "\n" -
+     "\n*/" -
+     "\n" -
+     "\n"
 
--- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... 
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+
