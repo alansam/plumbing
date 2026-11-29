@@ -1,0 +1,14 @@
+
+  pipe (datetests01 stall 1000 debug 0 ) ?
+      < ./data/date_tests00.a1 |
+      nlocate / ... ... / |
+      drop last 1 |
+      spec w3-* 10.20 left word 1 nextword |
+   k: fanout |
+      > ./data/date_tests01.a1 ?
+
+      k: |
+      spec 1-* 4 |
+      console ?
+      -- fin
+

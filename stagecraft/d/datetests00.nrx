@@ -1,0 +1,215 @@
+#!/usr/bin/env nr
+/* NetRexx */
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+options format java comments replace symbols decimal
+
+-- remove comments for NetRexx Pipes class imports
+-- import org.netrexx.njpipes.pipes.
+-- import org.netrexx.njpipes.stages.
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+class datetests00 public
+
+  properties public constant
+    _true  = boolean (1 == 1)
+    _false = boolean (\(_true))
+
+    _ruler = ' ... ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8'
+
+    fmts = [ Rexx '', -
+                  'SHORTDATE',                -
+                  'USA_SHORT',                -
+                  'REXX_DATE_U',              -
+                  'REXXU',                    -
+                  'RU',                       -
+                  'FULLDATE',                 -
+                  'USA',                      -
+                  'ISO_SHORT',                -
+                  'ISODATE',                  -
+/*                'DB2_SHORT',                -             /* input format only */ */ '', -
+/*                'DB2',                      -             /* ditto */ */ '', -
+/*                'VMDATE',                   -             /* CMS only */ */ '', -
+                  'NORMAL',                   -
+                  'CSL_SHORT',                -
+                  'REXXO',                    -
+                  'RO',                       -
+                  'CSL',                      -
+                  'PIPE_SHORT',               -
+                  'PIPE',                     -
+                  'REXX_DATE_S',              -
+                  'REXXS',                    -
+                  'RS',                       -
+                  'EUR_SHORT',                -
+                  'EUR',                      -
+                  'JULIAN_SHORT',             -
+                  'JULIAN',                   -
+/*                'TOD_ABSOLUTE',             - */ '', -
+/*                'TODABS',                   - */ '', -
+/*                'SCIENTIFIC_ABSOLUTE',      - */ '', -
+/*                'SCIABS',                   - */ '', -
+/*                'POSIX',                    -             /* not an output format */ */ '', -
+/*                'TOD_RELATIVE',             - */ '', -
+/*                'TODREL',                   - */ '', -
+/*                'SCIENTIFIC_RELATIVE',      - */ '', -
+/*                'SCIREL',                   - */ '', -
+/*                'MET',                      - */ '', -
+                  '',                         -
+/*                'REXX_DATE_B',              - */ '', -
+/*                'REXX_DATE_C',              - */ '', -
+                  'REXX_DATE_D',              -
+                  'REXX_DATE_E',              -
+                  'REXX_DATE_E_LONG',         -
+/*                'REXX_DATE_J',              -             /* nope! */ */ '', -
+/*                'REXX_DATE_J_LONG',         -             /* nope! */ */ '', -
+                  'REXX_DATE_M',              -
+                  'REXX_DATE_N_SHORT',        -
+                  'REXX_DATE_N',              -
+                  'REXX_DATE_W',              -
+                  '',                         -
+/*                'REXXB',                    - */ '', -
+/*                'REXXC',                    - */ '', -
+                  'REXXD',                    -
+                  'REXXE',                    -
+                  'REXXE_LONG',               -
+/*                'REXXJ',                    -           /* nope! */ */ '', -
+/*                'REXXJ_LONG',               -           /* nope! */ */ '', -
+                  'REXXM',                    -
+                  'REXXN_SHORT',              -
+                  'REXXN',                    -
+                  'REXXW',                    -
+                  '',                         -
+/*                'RB',                       - */ '', -
+/*                'RC',                       - */ '', -
+                  'RD',                       -
+                  'RE',                       -
+                  'RE_LONG',                  -
+/*                'RJ',                       -         /* nope! */ */ '', -
+/*                'RJ_LONG',                  -         /* nope! */ */ '', -
+                  'RM',                       -
+                  'RN_SHORT',                 -
+                  'RN',                       -
+                  'RW',                       -
+                  '' ]
+
+  properties private static
+    _debug = boolean
+
+  properties private unused
+    memvar_ = Rexx '' -- maybe ...
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- Default constructor
+  method datetests00() public
+
+    return
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+  method main(args = String[]) public static
+
+--trace results; nop
+
+    arg = Rexx(args)
+    parse arg.upper() . '('parms')' .
+
+    _debug = _false
+    loop _w = 1 to parms.words()
+      if 'DEBUG'.abbrev(parms.word(_w), 1) then
+        _debug = _true
+    end _w
+
+    do label _plumbing
+      datum    = Rexx ''
+      datum[0] = 0
+
+      commando = Rexx ''
+      dfmts = piping()
+      commando = buildpipe(commando, dfmts)
+
+      if _debug then
+        showing(dfmts)
+
+      address pipe with output stem datum
+        '(dt stall 1000 debug 0 ) ?' -
+        commando
+
+      savefile = './data/date_tests00.a1'
+      stream(savefile, 'c', 'OPEN')
+
+      loop _p = 1 to datum[0]
+        say '  ' datum[_p]
+        lineout(savefile, '  ' datum[_p])
+      end _p
+
+      lineout(savefile, _ruler)
+      lineout(savefile, '')
+
+      stream(savefile, 'c', 'CLOSE')
+      say savefile':'
+      say '  size:     ' stream(savefile, 'c', 'QUERY SIZE')
+      say '  datetime: ' stream(savefile, 'c', 'QUERY DATETIME')
+      say '  timestamp:' stream(savefile, 'c', 'QUERY TIMESTAMP')
+
+--  catch ex = Exception
+--    ' -- something
+    end _plumbing
+
+    return
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+  method buildpipe(commando = Rexx, dfmts = Rexx) private static returns Rexx
+
+    commando = ''   -- clear out any residue
+
+    loop _f = 1 to dfmts[0]
+      commando = commando || dfmts[_f]
+    end _f
+
+    return commando
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+  method showing(commando = Rexx) private static
+
+    loop _v = 1 to commando[0]
+      if commando[_v].length() = 0 then iterate _v
+
+      say _v.right(3)':' commando[_v]
+    end _v
+/*
+    commando = commando.changestr('?', '|')
+
+    loop label _commando while commando.length() > 0
+      parse commando line '|' commando
+      line     = line.strip()
+      commando = commando.strip()
+      say line
+    end _commando
+*/
+
+    return
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+  method piping() private static returns Rexx
+
+    dfmts = Rexx ''
+    dfmts[0] = 0
+
+    _d = dfmts[0]
+    _d = _d + 1; dfmts[_d] = 'o: faninany |'
+    _d = _d + 1; dfmts[_d] = 'buffer |'
+    _d = _d + 1; dfmts[_d] = 'sort |'
+    _d = _d + 1; dfmts[_d] = 'spec 1-* 4 |'
+    _d = _d + 1; dfmts[_d] = 'console ?'
+    loop _f over fmts
+      if _f.length() = 0 then iterate _f
+      _d = _d + 1; dfmts[_d] = 'dateconvert NOW' _f 'TIMEOUT |'
+      _d = _d + 1; dfmts[_d] = 'spec /'_f'/ 1.20 left /:/ next 1-* nextword |'
+      _d = _d + 1; dfmts[_d] = 'o: ?'
+    end _f
+    _d = _d + 1; dfmts[_d] = '-- fin'
+    _d = _d + 1; dfmts[_d] = ''
+    dfmts[0] = _d
+
+    return dfmts
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+
