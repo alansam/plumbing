@@ -92,7 +92,7 @@ class menu0 public -- extends stage
     commando = -
      'comment jar_stages_gen |' -
      'comment Search for NetRexx Pipes stage names within the NetRexx jar |' - 
-     'literal java jar_stages_classpath |' -      -- script to list CLASSPATH
+     'literal java menu_stages_classpath |' -     -- script to list CLASSPATH
      'command |' -                                -- run
      'split : |' -                                -- split lines
      'locate /NetRexxC/ |' -                      -- single out NetRexxC.jar
