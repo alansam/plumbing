@@ -6,6 +6,10 @@
 
 #    eof    input
 #    str         fn from user
-echo '.*' | cat "$1" - | pipe -f StdIn.njp
-echo "RC=$?"
+main() {
+  echo '.*' | cat "$1" - | pipe -f StdIn.njp
+  echo "RC=$?"
+}
+
+main $@
 
