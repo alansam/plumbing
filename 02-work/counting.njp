@@ -1,15 +1,21 @@
--- can yo put comments here?
+-- can you put comments here?
   pipe (counting stall 1000 debug 0 ) ?
+   o: faninany |
+      buffer |
+      sort |
+      spec 4-* 4 |
+      console ?
+
       literal abc def ghi jkl mno pqr stu vwx yz |
       split |
    q: count chars lines min max |
-      spec /1./ 4 1-* nw |
-      console ?
+      spec /~1/ 1 1-* nw |
+      o: ?
 
       q: |
       spec /characters:/ 1 w1 nw /;lines:/ n w2 nw /;minline:/ n w3 nw /;maxline:/ n w4 nw |
       split ; |
-      spec /2./ 4 1-* nw |
-      console ?
+      spec /~2/ 1 1-* nw |
+      o: ?
       --fin
 
