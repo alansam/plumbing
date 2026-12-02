@@ -1,0 +1,5 @@
+/* NetRexx Pipeline stage PLOVER */
+options nostrictcase nostrictargs nostrictsignal
+package org.netrexx.njpipes.stages
+import org.netrexx.njpipes.pipes.
+class plover extends zzplover

@@ -1,0 +1,123 @@
+/* NetRexx Pipes */
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+options format java comments replace symbols decimal
+
+package org.netrexx.njpipes.stages
+import org.netrexx.njpipes.pipes.
+import org.netrexx.njpipes.stages.
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+class zzmaze extends stage public
+
+  properties public constant
+    _true  = boolean (1 == 1)
+    _false = boolean (\(_true))
+
+  properties private
+    _all   = boolean _false
+
+    maze_type = Rexx ''
+    maze_text = Rexx ''
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- Default constructor
+  method zzmaze() public
+
+    maze_type[0] = 0
+    _z = maze_type[0]
+    _z = _z + 1; maze_type[_z] = 'You are in a NN all alike.'
+    _z = _z + 1; maze_type[_z] = 'You are in a NN all different.'
+    maze_type[0] = _z
+
+    maze_text[0] = 0
+    _z = maze_text[0]
+    _z = _z + 1; maze_text[_z] = 'maze of twisty little passages'
+    _z = _z + 1; maze_text[_z] = 'maze of little twisty passages'
+    _z = _z + 1; maze_text[_z] = 'twisting little maze of passages'
+    _z = _z + 1; maze_text[_z] = 'maze of twisting little passages'
+    _z = _z + 1; maze_text[_z] = 'maze of little twisting passages'
+    _z = _z + 1; maze_text[_z] = 'twisty little maze of passages'
+    _z = _z + 1; maze_text[_z] = 'twisty maze of little passages'
+    _z = _z + 1; maze_text[_z] = 'little maze of twisting passages'
+    _z = _z + 1; maze_text[_z] = 'little maze of twisty passages'
+    _z = _z + 1; maze_text[_z] = 'twisting maze of little passages'
+    _z = _z + 1; maze_text[_z] = 'little twisty maze of passages'
+    maze_text[0] = _z
+
+    return
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+  method run() public
+
+    rc = 0
+
+    args = arg().upper()
+    if args.words() > 0 & args.word(1) = 'ALL' then do
+      _all = _true
+    end
+    else do
+      _all = _false
+    end
+
+    -- pipe read loop
+    do label _plumbing
+      if _all then loop _t = 1 to maze_type[0]
+        loop _x = 1 to maze_text[0]
+          line = 'MAZE - ['_t.right(2, 0)','_x.right(2, 0)']' -
+                 maze_type[_t].changestr('NN', maze_text[_x])
+          output(line)
+        end _x
+      end _t
+      else do
+        parse random_eyes(maze_type[0], maze_text[0]) _t _x .
+        line = 'MAZE - ['_t.right(2, 0)','_x.right(2, 0)']' -
+               maze_type[_t].changestr('NN', maze_text[_x])
+        output(line)
+      end
+
+      select
+        when outStreamNumber() = -99 then
+          Emsg(11,'Error - no output stream connected')
+        when inStreamNumber() = -99 then
+          exit(0)                         -- just exit
+        otherwise
+          shortStreams()                  -- get out of the picture
+      end
+
+    catch StageError
+      rc = rc()
+    end _plumbing
+
+    exit(rc * (rc <> 12))
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+  method random_eyes(bound_t = int, bound_z = int) private static returns Rexx
+
+    seed = System.nanoTime()
+    rg = java.util.Random(seed)
+
+    type_r  = Rexx rg.nextInt(bound_t)
+    maze_r  = Rexx rg.nextInt(bound_z)
+
+    pair = type_r + 1 || ' ' || maze_r + 1
+
+    return pair
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- Pipe help menu
+  method givehelp() public static returns Rexx
+    return -
+      "\n/** zzmaze -- Display where you are in a 'Colossal Cave' twisty maze." - 
+      "\n" -
+      "\n>>--ZZMAZE--+-------+--><" -
+      "\n            +--ALL--+" -
+      "\n" -
+      "\n  ALL    Show all possible maze locations. " -
+      "\n" -
+      "\n  Example:" -
+      "\n  MAZE - [01,01] You are in a maze of twisty little passages all alike." -
+      "\n" -
+      "\n*/"
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+

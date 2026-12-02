@@ -1,0 +1,63 @@
+/* NetRexx Pipes */
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+options format java comments replace symbols decimal
+
+package org.netrexx.njpipes.stages
+import org.netrexx.njpipes.pipes.
+import org.netrexx.njpipes.stages.
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+class zzplover extends stage public
+
+  properties public constant
+    _true  = (1 == 1)
+    _false = \(_true)
+
+  properties private unused
+    memvar_ = Rexx '' -- maybe ...
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- Default constructor
+  method zzplover() public
+
+    return
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+  method run() public
+
+    rc = 0
+
+    -- pipe read loop
+    do label _plumbing
+      line = Rexx 'plover - The emerald has been left behind.'
+      output(line)
+
+      select
+        when outStreamNumber() = -99 then
+          Emsg(11,'Error - no output stream connected')
+        when inStreamNumber() = -99 then
+          exit(0)                         -- just exit
+        otherwise
+          shortStreams()                  -- get out of the picture
+      end
+
+    catch StageError
+      rc = rc()
+    end _plumbing
+
+    exit(rc * (rc <> 12))
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- Pipe help menu
+  method givehelp() public static returns Rexx
+    return -
+      "\n/** zzplover -- Display a magic word." - 
+      "\n" -
+      "\n>>--ZZPLOVER--><" -
+      "\n" -
+      "\n  plover - The emerald has been left behind." -
+      "\n" -
+      "\n*/"
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+
