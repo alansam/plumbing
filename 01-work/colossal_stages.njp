@@ -1,0 +1,33 @@
+
+  pipe (colossal_stages stall 1000 debug 0 )
+   o: faninany |
+      buffer |
+      sort |
+      spec 1-* 4 |
+      console ?
+
+      feefiefoefoo |
+      plover |
+      plugh |
+      xyzzy |
+      maze |
+      spec /A:/ 1 1-* nw |
+      o: ?
+
+      zzfeefiefoefoo |
+      zzplover |
+      zzplugh |
+      zzxyzzy |
+      zzmaze |
+      spec /B:/ 1 1-* nw |
+      o: ?
+
+      maze all |
+      spec /C:/ 1 1-* nw |
+      o: ?
+
+      zzmaze all |
+      spec /D:/ 1 1-* nw |
+      o: ?
+      -- fin
+
