@@ -1,0 +1,64 @@
+
+  pipe (unk00 stall 1000 debug 0 )
+   o: faninany |
+      comment NetRexx sort isn't very capable with split ranges |
+      comment so rearange columns via spec first |
+      spec 1 1 12.3 nw 2.10 nw.2 right 15-* nw |
+      buffer |
+      sort |
+      spec w1 4 w3 nw.2 right w2 nw w4-* nw |
+      console ?
+
+      literal aab bba aab ccr www ccr aab zzz yyy zzz |
+      split |
+      sort singleok |
+   k: fanout |
+      spec /A/ 1 recno n 1-* n |
+      o: ?
+
+      k: |
+   u: unique count last |
+      spec /B/ 1 1-* n /[Last]/ nw |
+      o: ?
+
+      u: |
+      spec /C/ 1 1-* n /[Last-]/ nw |
+      o: ?
+
+      k: |
+   v: unique count singles |
+      spec /D/ 1 1-* n /[Singles]/ nw |
+      o: ?
+
+      v: |
+      spec /E/ 1 1-* n /[Singles-]/ nw |
+      o: ?
+
+      k: |
+   w: unique count multiple |
+      spec /F/ 1 1-* n /[Multiple]/ nw |
+      o: ?
+
+      w: |
+      spec /G/ 1 1-* n /[Multiple-]/ nw |
+      o: ?
+
+      k: |
+   x: unique count first |
+      spec /H/ 1 1-* n /[First]/ nw |
+      o: ?
+
+      x: |
+      spec /I/ 1 1-* n /[First-]/ nw |
+      o: ?
+
+      k: |
+   y: unique pairwise |
+      spec /J/ 1 /-/ n.10 right 1-* n /[Pairwise]/ nw |
+      o: ?
+
+      y: |
+      spec /K/ 1 /-/ n.10 right 1-* n /[Pairwise-]/ nw |
+      o: ?
+      -- fin
+
