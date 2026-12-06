@@ -1,0 +1,10 @@
+
+  pipe (fibonacci04 stall 1000 debug 0 )
+      literal |
+      dup 2 |
+      < ./data/fibonacci_series.a1 |
+      spec w1 1.12 right |
+      snake 6 |
+      console ?
+      -- fin
+

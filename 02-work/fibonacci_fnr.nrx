@@ -1,0 +1,82 @@
+#!/usr/bin/env nr
+/* NetRexx Pipes */
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+options format java comments replace symbols decimal
+
+import org.netrexx.njpipes.pipes.
+import org.netrexx.njpipes.stages.
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- Fibonacci sequence using a recursive algorithm
+class fibonacci_fnr extends stage public final
+
+  properties public constant
+    _true  = (1 == 1)
+    _false = \(_true)
+
+  properties private unused
+    memvar_ = Rexx '' -- maybe ...
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- Default constructor
+  method fibonacci_fnr() public
+
+    return
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- @see https://oeis.org/search?q=Fibonacci&language=english&go=Search
+-- @see https://oeis.org/A000045
+-- F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1.
+--
+-- 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987,
+-- 1597, 2584, 4181, 6765, 10946, 17711, 28657, 46368, 75025, 121393,
+-- 196418, 317811, 514229, 832040, 1346269, 2178309, 3524578, 5702887,
+-- 9227465, 14930352, 24157817, 39088169, 63245986, 102334155
+  method run() public
+
+    rc = 0
+
+    do label _pipey
+      _arg = arg()
+      if _arg.length() > 0 then do
+        parse _arg fmax .
+      end
+      else do
+        fmax = 10
+      end
+
+      -- pipe read loop
+      loop _loopy = 0 to fmax - 1
+        term = Rexx(fib(_loopy))
+        output(term)
+      end _loopy
+
+      select
+        when outStreamNumber() = -99 then
+          Emsg(11,'Error - no output stream connected')
+        when inStreamNumber() = -99 then
+          exit(0)                         -- just exit
+        otherwise
+          shortStreams()                  -- get out of the picture
+      end
+
+    catch StageError
+      rc = rc()
+    end _pipey
+
+    exit(rc * (rc <> 12))
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- Recursive algorithm
+  method fib(_n = Rexx) private static returns Rexx
+
+    _fib = Rexx
+    _n = _n.abs() -- only deal in +ve values
+
+    if _n < 2 then _fib = _n
+    else _fib = fib(_n - 1) + fib(_n - 2)
+
+    return _fib
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+

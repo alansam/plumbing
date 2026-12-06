@@ -1,0 +1,10 @@
+
+  pipe (fibonacci02 stall 1000 debug 0 )
+      literal |
+      dup 2 |
+      fibonacci 41 |
+      spec w1 1.12 right |
+      snake 6 |
+      console ?
+      -- fin
+

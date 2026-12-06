@@ -1,0 +1,38 @@
+/* NetRexx */
+
+options replace format comments java symbols
+
+numeric digits 210000                  /*prepare for some big 'uns.     */
+parse arg x y .                        /*allow a single number or range.*/
+if x == '' then do                     /*no input? Then assume -30-->+30*/
+  x = -30
+  y = -x
+  end
+
+if y == '' then y = x             /*if only one number, show fib(n)*/
+loop k = x to y                   /*process each Fibonacci request.*/
+  q = fib(k)
+  w = q.length                    /*if wider than 25 bytes, tell it*/
+  say 'Fibonacci' k"="q
+  if w > 25 then say 'Fibonacci' k "has a length of" w
+  end k
+exit
+
+/*-------------------------------------FIB subroutine (tail-recursive)---*/
+method fib(_n = Rexx) private static returns Rexx
+
+  return fib_tail(0, 1, _n)
+
+/*-------------------------------FIB inner subroutine (tail-recursive)---*/
+method fib_tail(_termA = Rexx, _termB = Rexx, _n = Rexx) private static returns Rexx
+
+  _fib = Rexx
+
+    select
+      when _n < 1 then _fib = _termA
+      when _n = 1 then _fib = _termB
+      otherwise        _fib = fib_tail(_termB, _termA + _termB, _n - 1)
+    end
+
+  return _fib
+

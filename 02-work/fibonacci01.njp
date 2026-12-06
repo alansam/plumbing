@@ -1,0 +1,16 @@
+
+  pipe (fibonacci01 stall 1000 debug 0 )
+   o: faninany |
+      spec 1-* 4 |
+      console ?
+
+      fibonacci_fn 41 |
+   k: count lines |
+      spec recno 1.4 right w1 nw.12 right |
+      o: ?
+
+      k: |
+      spec /lines:/ 1 w1 nw |
+      o: ?
+      --fin
+

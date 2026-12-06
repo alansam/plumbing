@@ -1,0 +1,99 @@
+#!/usr/bin/env nr
+/* NetRexx Pipes */
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+options format java comments replace symbols decimal
+
+import org.netrexx.njpipes.pipes.
+import org.netrexx.njpipes.stages.
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+class fibonacci_snake extends stage public final
+
+  properties public constant
+    _true  = boolean (1 == 1)
+    _false = boolean (\(_true))
+    _dlm   = '~'.copies(80)
+
+  properties private unused
+    memvar_ = Rexx '' -- maybe ...
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+-- Default constructor
+  method fibonacci_snake() public
+
+    return
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+--  method run() public
+
+--    rc = 0
+
+--    exit(rc * (rc <> 12))
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+  method main(args = String[]) public static
+
+    arg = Rexx(args)
+    parse arg .
+
+    do label _plumbing
+      say _dlm.overlay(' diskr ./data/fibonacci_series.a1 ', 3)
+
+      pipe (fs0 stall 1000 debug 0 )
+        literal |
+        dup 2 |
+        diskr ./data/fibonacci_series.a1 |
+        spec w1 1.12 right |
+        snake 6 |
+        console ?
+        -- fin
+
+      say
+      say _dlm.overlay(' fibonacci_fn 41 (iter ', 3)
+
+      pipe (fs1 stall 1000 debug 0 )
+        literal |
+        dup 2 |
+        fibonacci_fn 41 (iter |
+        spec w1 1.12 right |
+        snake 6 |
+        console ?
+        -- fin
+
+      say
+      say _dlm.overlay(' fibonacci_fn 41 (recu ', 3)
+
+      pipe (fs2 stall 1000 debug 0 )
+        literal |
+        dup 2 |
+        fibonacci_fn 41 (recu |
+        spec w1 1.12 right |
+        snake 6 |
+        console ?
+        -- fin
+
+      say
+
+      say
+      say _dlm.overlay(' fibonacci_fn 41 (tail ', 3)
+
+      pipe (fs3 stall 1000 debug 0 )
+        literal |
+        dup 2 |
+        fibonacci_fn 41 (tail |
+        spec w1 1.12 right |
+        snake 6 |
+        console ?
+        -- fin
+
+      say
+
+--  catch ex = Exception /* perhaps */
+--    ...
+--    say ex.toString()
+    end _plumbing
+
+    exit
+
+-- . ... 1 ... ... 2 ... ... 3 ... ... 4 ... ... 5 ... ... 6 ... ... 7 ... ... 8
+

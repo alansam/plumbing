@@ -1,0 +1,25 @@
+
+  pipe (fibonacci_chk stall 1000 debug 0 )
+   o: faninany |
+      buffer |
+      spec 3-* 1 |
+      sort 1-* |
+      unique count |
+      spec w1 1.4 right w2 nw.4 right w3 nw.12 right |
+      console ?
+
+--      fibonacci {} |
+      < ./tmp/fib1_data.a3 |
+      spec /A/ 1 recno 3.4 right 1-* nw.12 right |
+      o: ?
+
+      < ./tmp/fib2_data.a3 |
+      spec /B/ 1 recno 3.4 right 1-* nw.12 right |
+      o: ?
+
+--    fibonacci_fn {} |
+      < ./data/fibonacci_series.a1 |
+      spec /C/ 1 recno 3.4 right 1-* nw.12 right |
+      o: ?
+      --fin
+

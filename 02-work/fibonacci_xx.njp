@@ -1,0 +1,26 @@
+
+  pipe (fibonacci_xx stall 1000 debug 0 )
+   o: faninany |
+      spec w1 1.4 right w2 nw.12 right |
+      sort |
+      unique count |
+      spec 1-* 4 |
+      console ?
+
+      < ./data/fibonacci_series.a1 |
+      spec recno 1 w1 nw |
+      o: ?
+
+      < ./tmp/fibi_data.a3 |
+      spec recno 1 w1 nw |
+      o: ?
+
+      < ./tmp/fibr_data.a3 |
+      spec recno 1 w1 nw |
+      o: ?
+
+      < ./tmp/fibt_data.a3 |
+      spec recno 1 w1 nw |
+      o: ?
+      -- fin
+
