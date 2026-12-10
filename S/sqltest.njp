@@ -1,4 +1,5 @@
-pipe (sqlt)
 
-sqlselect tablename from pg_tables | console
+  pipe (sqltest stall 1000 debug 0 )
+      sqlselect tablename from pg_tables |
+      console
 
